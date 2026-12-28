@@ -77,6 +77,12 @@ textarea{width:100%;height:118px;resize:none;margin:14px 0 6px;border:1px solid 
 @keyframes catin{0%{transform:translate(-62%,0)}12%{transform:translate(-52%,-4.5%)}25%{transform:translate(-41%,0)}37%{transform:translate(-31%,-4.5%)}50%{transform:translate(-20%,0)}62%{transform:translate(-10%,-4%)}75%{transform:translate(0,0)}86%{transform:translate(0,-1.4%)}100%{transform:none}}
 @keyframes womin{0%{transform:translate(46%,0) rotate(-1.2deg)}14%{transform:translate(39%,-.6%) rotate(1.2deg)}28%{transform:translate(32%,0) rotate(-1.2deg)}42%{transform:translate(25%,-.6%) rotate(1.2deg)}57%{transform:translate(17%,0) rotate(-1.2deg)}71%{transform:translate(9%,-.6%) rotate(1deg)}85%{transform:translate(2%,0) rotate(-.6deg)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){#pup *,#rombs.in{animation:none!important}}
+@media(max-width:759px){html{height:auto}body{height:auto;min-height:100dvh;overflow:visible;justify-content:flex-start}
+#back,#snow{position:fixed}#stage{position:relative;inset:auto;bottom:auto!important;flex:none;width:100vw;margin:0 -10px;aspect-ratio:3/4}
+.shot{object-position:50% 50%}#zvuk{margin:-58px 0 0;min-height:48px;display:flex;align-items:center}#zvuk:empty{display:none}}
+@media(min-width:760px) and (max-height:560px){html{height:auto}body{height:auto;min-height:100dvh;overflow:visible;display:flex;flex-direction:column;gap:8px;padding:10px 10px 10px calc(75dvh + 10px);box-sizing:border-box}
+#back,#snow{position:fixed}#stage{position:fixed;inset:0 auto 0 0;width:75dvh;height:100dvh}.shot{object-fit:cover;object-position:50% 50%}
+#top,#hud,#acts,#zvuk,#push{position:relative;inset:auto;width:auto;max-width:none;transform:none;z-index:1;text-align:left}#zvuk{align-self:flex-start}}
 </style></head><body>
 <div id="back"><i id="blur"></i></div><div id="stage"><img class="shot" alt=""><img class="shot" alt=""><div id="pup"></div><div id="rombs"></div></div><canvas id="snow"></canvas>
 <button id="push" class="card" type="button" hidden></button><div id="zvuk"></div>

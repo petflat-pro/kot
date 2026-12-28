@@ -28,7 +28,7 @@ function pup(k,im,build){const P=$('pup'),s=STORY[k];if(!PUP[s.img||k]){P.textCo
 function bars(){$('needs').innerHTML=Object.keys(NEEDS).map(k=>`<div>${NEEDS[k]}<span class="bar"><i style="width:${st.n[k]}%;background:${st.n[k]<35?'#e0a92e':'#4fae3a'}"></i></span></div>`).join('')}
 const mood=()=>{const n=st.n,m=Object.keys(n).sort((a,b)=>n[a]-n[b])[0];return n[m]>=60?'Счастлив':{food:'Голоден',nap:'Сонный',fun:'Задумал',love:'Скучает'}[m]};
 // Наряд хозяйки выбирают в самом начале вечера: платье она наденет к полуночи, поэтому оно видно только в финалах
-function go(k,d={}){if(k==='naryad')st.dress=null;const s=STORY[k];if(!s)return;st.k=k;for(const i in d)st.n[i]=Math.max(5,Math.min(100,st.n[i]+d[i]));
+function go(k,d={}){if(k==='naryad')st.dress=null;const s=STORY[k];if(!s)return;st.k=k;if(innerWidth<760)scrollTo({top:0,behavior:'smooth'});for(const i in d)st.n[i]=Math.max(5,Math.min(100,st.n[i]+d[i]));
  show(k);$('clock').textContent=s.end?'00:00':s.t;$('ttl').textContent=nb(s.h);if(k==='cats3')st.fr=3;if(k==='cats4')st.fr=4;if(k==='naryad')st.fr=0;$('txt').textContent=nb(s.p+(k==='start'?(st.dress?' Платье ждёт полуночи на вешалке.':' Вечер решено провести в пижаме.'):'')+(st.fr&&s.g?' '+s.g:'')+(st.fr===4&&s.g5?' '+s.g5:''));$('zvuk').textContent=nb(s.z);bars();$('mood').textContent=mood();
  const p=$('push');p.hidden=true;if(s.push){const[i,h,t]=s.push;p.innerHTML=`<img src="img/t_${i}.png" alt=""><div><b>${h}</b>${nb(t)}</div>`;p.classList.remove('min');p.hidden=false;clearTimeout(pt);pt=setTimeout(()=>innerWidth<760&&p.classList.add('min'),innerHeight<700?3500:6500)}
  const A=$('acts');A.textContent='';const add=(t,f,c)=>{const b=document.createElement('button');b.textContent=nb(t);b.onclick=f;if(c)b.className=c;A.append(b)};
@@ -36,7 +36,7 @@ function go(k,d={}){if(k==='naryad')st.dress=null;const s=STORY[k];if(!s)return;
   $('txt').textContent+=` Открыто финалов: ${found.length}\u00a0из\u00a0${ENDS.length}.`;if(self.claude)add('Загадать желание',openMail,'main');add('Сыграть ещё раз',()=>{st.n={food:55,nap:60,fun:30,love:60};go('naryad')})}
  else for(const[t,to,x]of s.a){if(to[0]==='@'){add(t,()=>{st.dress=to==='@dress'?1:0;go('start',x)});new Image().src=src('start')}else{add(t,()=>go(to,x));new Image().src=src(to)}}
  fit()}
-const fit=()=>{const m=innerWidth<760;$('stage').style.bottom=m?innerHeight-$('zvuk').getBoundingClientRect().top-($('zvuk').offsetHeight>>1)+'px':''};addEventListener('resize',()=>{fit();const im=shots[side];if(im.naturalWidth){romb(st.k,im);pup(st.k,im)}});document.fonts?.ready.then(fit);
+const fit=()=>{const m=innerWidth<760;$('stage').style.bottom=''};addEventListener('resize',()=>{fit();const im=shots[side];if(im.naturalWidth){romb(st.k,im);pup(st.k,im)}});document.fonts?.ready.then(fit);
 $('push').onclick=()=>$('push').classList.toggle('min');
 // Письмо
 // У каждого гостя свой документ wishes/<id> со списком желаний: чужие он не видит, владелец страницы видит все
