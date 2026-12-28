@@ -54,7 +54,7 @@ textarea{width:100%;height:118px;resize:none;margin:14px 0 6px;border:1px solid 
 @media(max-width:759px){body{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:0 10px 10px}
 #zvuk,#top,#acts,#hud,#push{position:relative;inset:auto;width:auto;z-index:1}#zvuk{align-self:flex-start;margin-bottom:4px}
 #top{padding:11px 16px 13px}#row{position:fixed;top:10px;left:10px;right:10px;margin:0;pointer-events:none}#row svg,#clock{background:var(--milk);border-radius:17px;padding:8px 13px;box-sizing:content-box;box-shadow:0 3px 14px rgba(40,20,10,.3)}#clock{line-height:18px}
-#acts{gap:8px}#hud{min-height:0;grid-template-columns:52px 1fr;padding:8px 14px 8px 8px}#face{height:52px}#face span{display:none}#needs{grid-template-columns:1fr 1fr;gap:4px 14px}#needs div{grid-template-columns:77px 1fr}.shot{object-position:50% 88%}
+#acts{grid-template-columns:1fr 1fr;gap:8px;justify-items:stretch}#acts button{padding:9px 12px}#acts button:nth-child(2){justify-self:stretch}#acts button:nth-child(n+3){grid-column:1/-1;justify-self:start;padding:9px 20px}#hud{min-height:0;grid-template-columns:52px 1fr;padding:8px 14px 8px 8px}#face{height:52px}#face span{display:none}#needs{grid-template-columns:1fr 1fr;gap:4px 14px}#needs div{grid-template-columns:77px 1fr}.shot{object-position:50% 88%}
 #push{position:fixed;top:56px;right:10px;width:min(350px,calc(100% - 20px));z-index:2}}
 @media(min-width:760px){#push{position:absolute;right:24px;top:24px;width:320px}#zvuk{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 760px);text-align:center}#acts{position:absolute;right:24px;bottom:24px;width:320px}}
 @media(min-width:760px) and (max-width:1180px){#push,#acts{width:280px}#zvuk{bottom:210px;max-width:440px}}
@@ -93,4 +93,4 @@ textarea{width:100%;height:118px;resize:none;margin:14px 0 6px;border:1px solid 
 <p class="note" id="mn"></p>
 <div id="btns"><button id="send">Отправить</button><button id="close" type="button">Вернуться</button></div></form>
 <div id="env" hidden><svg viewBox="0 0 190 132"><rect width="190" height="132" rx="10" fill="#fffaf0"/><path d="M4 128L74 66M186 128L116 66" stroke="#d9cfbd" stroke-width="2"/><path d="M3 5Q95 140 187 5" fill="#f3e8d3" stroke="#d9cfbd" stroke-width="2"/><g id="seal"><circle cx="95" cy="72" r="25" fill="#b3202b"/><circle cx="95" cy="72" r="19" fill="none" stroke="#8d1520" stroke-width="2"/><path d="M95 57l8 15-8 15-8-15z" fill="#f6d9c9"/></g></svg></div></div>
-<script src="story.js"></script><script src="game.js"></script></body></html>
+<script src="story.js?v=2812c"></script><script src="game.js?v=2812c"></script></body></html>

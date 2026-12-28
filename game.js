@@ -28,8 +28,11 @@ function pup(k,im,build){const P=$('pup'),s=STORY[k];if(!PUP[s.img||k]){P.textCo
 function bars(){$('needs').innerHTML=Object.keys(NEEDS).map(k=>`<div>${NEEDS[k]}<span class="bar"><i style="width:${st.n[k]}%;background:${st.n[k]<35?'#e0a92e':'#4fae3a'}"></i></span></div>`).join('')}
 const mood=()=>{const n=st.n,m=Object.keys(n).sort((a,b)=>n[a]-n[b])[0];return n[m]>=60?'Счастлив':{food:'Голоден',nap:'Сонный',fun:'Задумал',love:'Скучает'}[m]};
 // Наряд хозяйка выбирает посреди вечера: naryad это обычная сцена сюжета (19:40), в неё ведут кнопки про зеркало, из неё игра идёт к накрытому столу (salat). После выбора платья все дальнейшие кадры идут в платье (файлы d_*)
+// Счётчик прохождений: отмечаем в pf-go, какая сцена открыта и из какой в неё пришли. Без имён: только случайная метка браузера, чтобы считать людей, а не нажатия. Считаем только на странице для людей
+let pid='';try{pid=localStorage.getItem('pf-kot-id')||'';if(!pid){pid=Math.random().toString(36).slice(2,12);localStorage.setItem('pf-kot-id',pid)}}catch{}
+const mark=(k,from)=>{if(location.hostname!=='petflat-pro.github.io')return;try{fetch('https://pf-go.petflat-pro.workers.dev/api/step',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({k,from,id:pid,dress:st.dress}),keepalive:true}).catch(()=>{})}catch{}};
 function go(k,d={}){if(k==='start'){st.dress=null;st.fr=0;st.next=null}
- const s=STORY[k];if(!s)return;st.k=k;if(innerWidth<760)scrollTo({top:0,behavior:'smooth'});for(const i in d)st.n[i]=Math.max(5,Math.min(100,st.n[i]+d[i]));
+ const s=STORY[k];if(!s)return;mark(k,k==='start'?'':st.k);st.k=k;if(innerWidth<760)scrollTo({top:0,behavior:'smooth'});for(const i in d)st.n[i]=Math.max(5,Math.min(100,st.n[i]+d[i]));
  show(k);$('clock').textContent=s.t||(s.end?'00:00':$('clock').textContent||'19:50');$('ttl').textContent=nb(s.h);if(k==='cats3')st.fr=3;if(k==='cats4')st.fr=4;$('txt').textContent=nb((st.note||'')+s.p+(st.fr&&s.g?' '+s.g:'')+(st.fr===4&&s.g5?' '+s.g5:''));$('zvuk').textContent=nb(s.z);st.note='';bars();$('mood').textContent=mood();
  const p=$('push');p.hidden=true;if(s.push){const[i,h,t]=s.push;p.innerHTML=`<img src="img/t_${i}.png" alt=""><div><b>${h}</b>${nb(t)}</div>`;p.classList.remove('min');p.hidden=false;clearTimeout(pt);pt=setTimeout(()=>innerWidth<760&&p.classList.add('min'),5000)}
  const A=$('acts');A.textContent='';const add=(t,f,c)=>{const b=document.createElement('button');b.textContent=nb(t);b.onclick=f;if(c)b.className=c;A.append(b)};
@@ -37,7 +40,8 @@ function go(k,d={}){if(k==='start'){st.dress=null;st.fr=0;st.next=null}
   if(s.wish)add('Загадать желание',openMail,'main');add('Сыграть ещё раз',()=>{st.n={food:55,nap:60,fun:30,love:60};go('start')})}
  else for(const[t,to,x,n]of s.a){if(to[0]==='@'){add(t,()=>{st.dress=to==='@dress'?1:0;st.note=st.dress?'Хозяйка переоделась в платье и накрыла стол. ':'Хозяйка осталась в пижаме и накрыла стол. ';go('salat',x)});new Image().src='img/salat.jpg';new Image().src='img/d_salat.jpg'}else{add(t,()=>{st.note=n||'';go(to,x)});new Image().src=src(to)}}
  fit()}
-const fit=()=>{const m=innerWidth<760;$('stage').style.bottom=''};addEventListener('resize',()=>{fit();const im=shots[side];if(im.naturalWidth){romb(st.k,im);pup(st.k,im)}});document.fonts?.ready.then(fit);
+// На телефоне первые две кнопки стоят рядом: если подпись не входит в две строки, кегль кнопок уменьшается (не ниже 13)
+const fit=()=>{$('stage').style.bottom='';const A=$('acts'),B=[...A.children].slice(0,2);A.style.fontSize='';if(innerWidth>=760||B.length<2)return;for(let f=16;f>=13;f--){A.style.fontSize=f+'px';if(B.every(b=>b.scrollHeight<=Math.max(46,f*2.4+19)))break}};addEventListener('resize',()=>{fit();const im=shots[side];if(im.naturalWidth){romb(st.k,im);pup(st.k,im)}});document.fonts?.ready.then(fit);
 $('push').onclick=()=>$('push').classList.toggle('min');
 // Письмо
 // У каждого гостя свой документ wishes/<id> со списком желаний: чужие он не видит, владелец страницы видит все
