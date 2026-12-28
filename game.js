@@ -34,7 +34,7 @@ function go(k,d={}){if(k==='start'){st.dress=null;st.fr=0;st.next=null}
  const p=$('push');p.hidden=true;if(s.push){const[i,h,t]=s.push;p.innerHTML=`<img src="img/t_${i}.png" alt=""><div><b>${h}</b>${nb(t)}</div>`;p.classList.remove('min');p.hidden=false;clearTimeout(pt);pt=setTimeout(()=>innerWidth<760&&p.classList.add('min'),innerHeight<700?3500:6500)}
  const A=$('acts');A.textContent='';const add=(t,f,c)=>{const b=document.createElement('button');b.textContent=nb(t);b.onclick=f;if(c)b.className=c;A.append(b)};
  if(s.end){if(!found.includes(k)){found.push(k);try{localStorage.setItem(KEY,JSON.stringify(found))}catch{}}
-  if(self.claude&&s.wish)add('Загадать желание',openMail,'main');add('Сыграть ещё раз',()=>{st.n={food:55,nap:60,fun:30,love:60};go('start')})}
+  if(s.wish)add('Загадать желание',openMail,'main');add('Сыграть ещё раз',()=>{st.n={food:55,nap:60,fun:30,love:60};go('start')})}
  else for(const[t,to,x]of s.a){if(to[0]==='@'){add(t,()=>{st.dress=to==='@dress'?1:0;st.note=st.dress?'Хозяйка переоделась в платье и накрыла стол. ':'Хозяйка осталась в пижаме и накрыла стол. ';go('salat',x)});new Image().src='img/salat.jpg';new Image().src='img/d_salat.jpg'}else{add(t,()=>go(to,x));new Image().src=src(to)}}
  fit()}
 const fit=()=>{const m=innerWidth<760;$('stage').style.bottom=''};addEventListener('resize',()=>{fit();const im=shots[side];if(im.naturalWidth){romb(st.k,im);pup(st.k,im)}});document.fonts?.ready.then(fit);
@@ -47,9 +47,11 @@ function openMail(){$('mail').hidden=false;$('letter').hidden=false;$('env').hid
  for(const i of['wish','send','mn'])$(i).hidden=false;$('wish').focus()}
 $('close').onclick=()=>$('mail').hidden=true;addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy)$('mail').hidden=true});
 $('letter').onsubmit=async e=>{e.preventDefault();const w=$('wish').value.trim();if(!w){$('wish').focus();return}if(busy)return;busy=1;$('send').textContent='Запечатываем…';let ok=false;
- try{if(db&&me){await Promise.race([save(w),new Promise((_,r)=>setTimeout(r,10000))]);ok=true}}catch{}
+ // Желание уходит в общий список pf-go (его читает команда на /wishes); внутри Claude, где внешние адреса закрыты, запасной путь в базу страницы
+ try{const r=await fetch('https://pf-go.petflat-pro.workers.dev/api/wish',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({text:w,ending:st.k}),signal:AbortSignal.timeout(10000)});ok=r.ok}catch{}
+ if(!ok)try{if(db&&me){await Promise.race([save(w),new Promise((_,r)=>setTimeout(r,10000))]);ok=true}}catch{}
  $('send').textContent='Отправить';busy=0;
- if(!ok){$('mn').textContent=nb('Письмо не ушло: почта Деда Мороза пока открыта только тем, кого пригласили. Текст остался здесь.');return}
+ if(!ok){$('mn').textContent=nb('Письмо не ушло: связь с почтой Деда Мороза пропала. Текст остался здесь, попробуйте ещё раз.');return}
  $('letter').hidden=true;const v=$('env');v.hidden=false;
  const tick=setInterval(()=>{const r=v.getBoundingClientRect(),f=document.createElement('i');f.className='fl';f.style.left=r.left+r.width/2+(Math.random()*24-12)+'px';f.style.top=r.top+r.height/2+'px';$('mail').append(f);setTimeout(()=>f.remove(),1600)},70);
  setTimeout(()=>{clearInterval(tick);v.hidden=true;$('wish').value='';for(const i of['wish','send','mn'])$(i).hidden=true;$('mh').textContent='Письмо улетело';$('mp').textContent=nb('Хозяйка проводила конверт взглядом до самой луны. Дед Мороз получит его к утру.');$('letter').hidden=false},still?300:3700)};
