@@ -48,7 +48,7 @@ function openMail(){$('mail').hidden=false;$('letter').hidden=false;$('env').hid
 $('close').onclick=()=>$('mail').hidden=true;addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy)$('mail').hidden=true});
 $('letter').onsubmit=async e=>{e.preventDefault();const w=$('wish').value.trim();if(!w){$('wish').focus();return}if(busy)return;busy=1;$('send').textContent='Запечатываем…';let ok=false;
  // Желание уходит в общий список pf-go (его читает команда на /wishes); внутри Claude, где внешние адреса закрыты, запасной путь в базу страницы
- try{const r=await fetch('https://pf-go.petflat-pro.workers.dev/api/wish',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({text:w,ending:st.k}),signal:AbortSignal.timeout(10000)});ok=r.ok}catch{}
+ for(let i=0;i<2&&!ok;i++){if(i)await new Promise(r=>setTimeout(r,900));try{const r=await fetch('https://pf-go.petflat-pro.workers.dev/api/wish',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({text:w,ending:st.k}),signal:AbortSignal.timeout(10000)});ok=r.ok}catch{}}
  if(!ok)try{if(db&&me){await Promise.race([save(w),new Promise((_,r)=>setTimeout(r,10000))]);ok=true}}catch{}
  $('send').textContent='Отправить';busy=0;
  if(!ok){$('mn').textContent=nb('Письмо не ушло: связь с почтой Деда Мороза пропала. Текст остался здесь, попробуйте ещё раз.');return}
