@@ -44,7 +44,6 @@ textarea{width:100%;height:118px;resize:none;margin:14px 0 6px;border:1px solid 
 @keyframes fly{0%{transform:scale(.3);opacity:0}10%,34%{transform:none;opacity:1}48%{transform:translate(-14vw,8vh) rotate(-14deg) scale(.9)}100%{transform:translate(calc(38vw - 42px),calc(-42vh + 42px)) rotate(18deg) scale(.08);opacity:1}}
 .fl{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff;animation:fl 1.6s forwards}@keyframes fl{to{transform:translateY(46px) scale(.2);opacity:0}}
 #oops{position:absolute;inset:40% 20px auto;color:#fff;text-align:center}
-@media(max-height:700px) and (max-width:759px){#top{padding:9px 14px 10px}#row{margin-bottom:4px}body{font-size:15px}h1{font-size:18px}#acts{gap:7px}}
 @media(min-width:760px){:root{--hud:0px}#stage{bottom:0}.shot{object-fit:contain;object-position:50% 50%}
 #top{top:24px;left:24px;right:auto;width:340px;padding:18px 20px 20px}#row svg{width:96px}#row{margin-bottom:14px}h1{font-size:24px}
 #hud{left:24px;right:auto;bottom:24px;width:340px;min-height:112px}
@@ -59,7 +58,6 @@ textarea{width:100%;height:118px;resize:none;margin:14px 0 6px;border:1px solid 
 #push{position:fixed;top:56px;right:10px;width:min(350px,calc(100% - 20px));z-index:2}}
 @media(min-width:760px){#push{position:absolute;right:24px;top:24px;width:320px}#zvuk{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 760px);text-align:center}#acts{position:absolute;right:24px;bottom:24px;width:320px}}
 @media(min-width:760px) and (max-width:1180px){#push,#acts{width:280px}#zvuk{bottom:210px;max-width:440px}}
-@media(max-height:700px) and (max-width:759px){#acts{display:flex;flex-wrap:wrap}#acts button{min-height:44px;padding:8px 15px;flex:1 1 auto}body{gap:8px}}
 .note:empty{display:none}
 #rombs{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s,transform 1.5s cubic-bezier(.3,0,.2,1)}#rombs.on{opacity:1}
 .romb{position:absolute;width:0;height:0}.romb::before{content:"";position:absolute;left:calc(var(--g)*-1);top:calc(var(--g)*-1);width:calc(var(--g)*2);height:calc(var(--g)*2);border-radius:50%;background:radial-gradient(closest-side,rgba(120,255,90,.55),rgba(120,255,90,0))}
